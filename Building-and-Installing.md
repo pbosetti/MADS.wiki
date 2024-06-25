@@ -105,7 +105,7 @@ gh repo clone <you_github_account>/mads_plugins
 ```
 
 
-### MADS repository
+### `MADS` repository
 
 Configure and compile it:
 
@@ -155,7 +155,7 @@ sudo systemctl <enable|disable> mads-broker.service
 ```
 
 
-### Mads Plugin
+### `mads_plugins` repository
 
 As usual: 
 
