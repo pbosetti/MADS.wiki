@@ -4,8 +4,9 @@
 
 The `mads-broker` machine has the following Ethernet interfaces:
 
-* Intel Internet - Local one
-* Realtek internet - Outside
+* Intel Internet - Local one 
+ - 192.168.1.100 Ip4 
+* Realtek internet - Outside (MFJA Network)
 
 Open a terminal and type `sudo nano /etc/avahi/avahi-daemon.conf`, then scroll down and replace `no` with `yes` in the lines starting with `publish-hinfo` and `publish-workstation`. This will broadcast on the local network the machine with the hostname `mads-broker.local`.
 
