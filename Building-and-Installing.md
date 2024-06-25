@@ -1,12 +1,12 @@
 # Linux Local Hub
 
 ## vscode 
+Install vscode
+
 Install gitgraph 
 
 ## Docker 
-Terminal
-
-Copy information docker .docs Ubuntu install 
+In Terminal, Copy information from docs.docker for Ubuntu install 
 Sudo …
 
 Step 1
