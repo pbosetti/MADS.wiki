@@ -4,7 +4,7 @@
 
 The `mads-broker` machine has the following Ethernet interfaces:
 
-* Intel Internet - Local one 
+* Intel Internet - Local one (mads-broker.local in MFJA)
  - 192.168.1.100 Ip4 
 * Realtek internet - Outside (MFJA Network)
 
@@ -183,6 +183,15 @@ sudo mads service clock source clock.plugin -p 500
 
 then start and enable it as explained above.
 
+###Raspberry 
+`sh 
+sh mads-pi.local (*address to the Raspberry pi on MFJA)’
+
+To create the certificate 
+Sh keygen
+
+Copy the certificate on Raspberry
+Scp .ssh/id_nameofraspbery.pub mads@nameoflocalraspberrt.local
 
 
 
