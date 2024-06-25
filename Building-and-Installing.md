@@ -1,6 +1,6 @@
 # Linux Local Hub
 
-##vscode 
+## vscode 
 Install gitgraph 
 
 ## Docker 
@@ -23,7 +23,7 @@ Add automatic start up
 
 Log out and log in (keyboard qwerty)
 
-##Mongo DB
+## Mongo DB
 
 Docker Mongo (Database in Mads) - copy text in terminal
 
@@ -78,7 +78,7 @@ G.
 Cmake —build build -j8
 
 For not install all again, ccmake -Bbuild -> choose Fetchcontente_fully_disconnected ON skip_external ON
-Sudo cmake  — - build build Install -t install
+Sudo cmake  — - build build -t install
 
 Type : Mads 
 
@@ -105,6 +105,29 @@ Sudo systemctl start mads-broker.service
 Sudo cmake - - build build -t package -> this create the zip file that we can use in Linux as local user (logger, broker, ..)
 
 ### Mads Plugin
+
+Clone with gh the mads plugin repository
+
+Ccmake -Bbiuld 
+
+Config 
+
+Sudo apt install libcurl4-openssl-dev 
+
+Cmake -build build 
+
+Ccmake :  Fetchcontent_fully_disconnected ON , 
+
+Config
+
+Cmake - - build build -j 8
+
+Cake -build build -t install
+
+Ls /usr/local/lib -> where the plugins are 
+
+Mads source clock.plugin -p 500 -> run plugin and set 500 ms for frequence rate 
+
 
 
 
