@@ -1,132 +1,186 @@
 # Linux Local Hub
 
-## vscode 
-Install vscode
+## Networking
 
-Install gitgraph 
+The `mads-broker` machine has the following Ethernet interfaces:
+
+* Intel Internet - Local one
+* Realtek internet - Outside
+
+Open a terminal and type `sudo nano /etc/avahi/avahi-daemon.conf`, then scroll down and replace `no` with `yes` in the lines starting with `publish-hinfo` and `publish-workstation`. This will broadcast on the local network the machine with the hostname `mads-broker.local`.
+
+
+## Install linux packages
+
+Run the following:
+
+```sh
+sudo apt update
+sudo apt upgrade -y
+sudo apt install build-essential cmake make-curses-gui git gh clang libmosquitto-dev libmosquitopp-dev openssl libcurl4-openssl-dev figlet clang-format
+```
+
+Now:
+
+```sh
+sudo update-alternatives --all
+```
+
+and always pick `clang` or `clang++` when asked. For the remaining choices, keep the default.
+
+
+## Visual Studio Code
+ 
+Install Visual Studio Code, using Ubuntu App Center
+
+Within VSCode, install a few extensions as gitgraph, CMake, CMake Tools, figlet, clang-format
+
 
 ## Docker 
-In Terminal, Copy information from docs.docker for Ubuntu install 
-Sudo …
 
-Step 1
-Step 2
+Follow instructions on [Docker website](https://docs.docker.com/engine/install/ubuntu/) to install Docker, then also follow the [post-installation steps](https://docs.docker.com/engine/install/linux-postinstall/).
 
-Control shift b
-Step 3 to verify
+Test if it works with:
 
-Next Steps
+```sh
+docker run hello-world
+```
 
-Create a docker group 
-Add your user (current one)
-Add automatic start up
+It must work without asking you any password.
 
-Log out and log in (keyboard qwerty)
+Anna Carla's notes:
+> In Terminal, Copy information from docs.docker for Ubuntu install 
+> Sudo …
+>
+> Step 1
+> Step 2
+>
+> Control shift b
+> Step 3 to verify
+>
+> Next Steps
+>
+> Create a docker group 
+> Add your user (current one)
+> Add automatic start up
+>
+> Log out and log in (keyboard qwerty)
+
 
 ## Mongo DB
 
-Docker Mongo (Database in Mads) - copy text in terminal
+Run the following for creating a MongoDB instance. **The database files will be created within the `db` folder in the directory where you issue the command:**
 
-Install Mongo Compass in Linux from website using Ubuntu
+```sh
+docker run --name mads-mongo --restart unless-stopped -v ${PWD}/db:/data/db -p27017:27017 -d mongo
+```
 
-Sudo dpkg -i Downloads/mongo….(tab) - It unpack and install Compass
+You can check if it is running with `docker ps`, stop it with `docker stop mads-mongo`, restart it with `docker start mads-mongo`.
 
-Open Compass and connect local database
+Install Mongo Compass in Linux from website using Ubuntu: download it from <https://www.mongodb.com/try/download/compass>, then install it from the terminal:
 
-Reconnect
+```sh
+sudo dpkg -i Downloads/mongo(complete the name pressing tab)
+```
 
-In terminal docker ps -a 
-Docker start mads0mongo 
-Docker ps (to be if it is running)
+Open Compass and connect local database. If it won't work, check that `docker ps` returns a line with a running MongoDB instance.
 
-Intel Internet - Local one
-Realtek internet - Outside
 
 ## Clone repositories
 
-Connect to Github with account
+To manage the repositories, we use the `gh` command, which makes it easier to perform some operations (namely cloning and authenticating). First of all, the user needs to authenticate on GitHub. Type the following:
+
+```sh
+gh auth login
+```
+
+then follow the instructions.
+
+Now you can clone the two repositories:
+
+```sh
+mkdir Level && cd Devel
+gh repo clone <you_github_account>/MADS
+gh repo clone <you_github_account>/mads_plugins
+```
+
 
 ### MADS repository
 
-In terminal : Sudo apt install 
+Configure and compile it:
 
-Autorize coping with a code in webpage
+```sh
+cd MADS 
+ccmake —BBuild # pick the proper CMAKE_INSTALL_PREFIX, typ. /usr/local, then type 'c' to configure and `g` to generate files
+cmake --build build -j8
+```
 
-Gh mkdir Devel && cd Devel repo clone annacarlaaraujo/MADS
+When you are done with the first compilation, you can enable the options `MADS_SKIP_EXTERNALS` and `FETCHCONTENT_FULLY_DISCONNECTED`in `ccmake`, to speed-up further compilations.
 
-Gh repo clone annacarlaaraujo/Madsplugin
+Then you can install the results:
 
-Sudo apt install build-essential cmake cmake-curses-gui clang libmosquitto-dev libmosquitopp-dev openssl
+```sh
+sudo cmake --build build -t install
+mads
+```
 
-Sudo update-alternatives - - all
+The last command shall give you the list of the available MADS commands.
 
-Choose clang or standard
+You can test each agent with the corresponding commands, e.g. `mads broker` launches the broker, `mads feedback` opens the feedback agent, etc.
 
-Cd MADS 
+To create a *service*, so that an agent can run automatically on boot, you have to create a *service file*. The command `mads service` helps you in doing that. For example, to create a service for the broker, type:
 
-Ccmake —BBuild 
+```sh
+mads service broker broker -d
+```
 
-Configure
+where the first `broker` is going to become the name of the service, the second one is just the command (with possible options as `-d`).
 
-Select enter to change the install prefix -> /usr/local 
+Have a look at the result (it is just a printout), then repeat the last command with `sudo`:
 
-Select Mads-enable : Logger and press c to configure
+```sh
+sudo mads service broker broker -d
+```
 
-e. Exit
-G. 
+Now the `Mads-broker.service` is available and you can start, stop, check its status with:
 
-Cmake —build build -j8
+```sh
+sudo systemctl <start|stop|status> mads-broker.service
+```
 
-For not install all again, ccmake -Bbuild -> choose Fetchcontente_fully_disconnected ON skip_external ON
-Sudo cmake  — - build build -t install
+To have it run all the time and automatically (activate service) or to disable that behavior: 
 
-Type : Mads 
+```sh
+sudo systemctl <enable|disable> mads-broker.service
+```
 
-And all commands are available
-
-To run all the time (activate service) : 
-
-Sudo mads service broker broker 
-
-Sudo systemctl enable mads-broker.service
-
-Sudo systemctl status mads-broker.service
-
-Sudo systemctl start mads-broker.service
-
-Sudo mads service logger logger 
-
-Sudo systemctl enable mads-logger.service
-
-Sudo systemctl status mads-logger.service
-
-Sudo systemctl start mads-broker.service
-
-Sudo cmake - - build build -t package -> this create the zip file that we can use in Linux as local user (logger, broker, ..)
 
 ### Mads Plugin
 
-Clone with gh the mads plugin repository
+As usual: 
 
-Ccmake -Bbiuld 
+```sh
+cd mads_plugins
+ccmake -Bbuild # Set the CMAKE_INSTALL_PREFIX to /usr/local
+cmake --build build -j8
+cmake --build build -t install
+```
 
-Config 
+Now the plugins are installed on `/usr/local/lib`. This is also the default search path for the `source|filter|sink` agents.
 
-Sudo apt install libcurl4-openssl-dev 
+Check if everything works by opening two terminals. On one terminal run `mads feedback` to have a trace of network traffic. On the other terminal type:
 
-Cmake -build build 
+```sh
+mads source clock.plugin -p 500 # run clock.plugin within a source agent and set 500 ms as sampling rate
+```
 
-Ccmake :  Fetchcontent_fully_disconnected ON , 
+Note that to make this a service, the command would be:
 
-Config
+```sh
+sudo mads service clock source clock.plugin -p 500
+```
 
-Cmake - - build build -j 8
-
-Cake -build build -t install
-
-Ls /usr/local/lib -> where the plugins are 
-
-Mads source clock.plugin -p 500 -> run plugin and set 500 ms for frequence rate 
+then start and enable it as explained above.
 
 
 
