@@ -5,7 +5,8 @@
 The `mads-broker` machine has the following Ethernet interfaces:
 
 * Intel Internet - Local one (mads-broker.local in MFJA)
- - 192.168.1.100 Ip4 
+ - 192.168.1.100 Ip4 (bottom plate on the MFJA Linux machine)
+
 * Realtek internet - Outside (MFJA Network)
 
 Open a terminal and type `sudo nano /etc/avahi/avahi-daemon.conf`, then scroll down and replace `no` with `yes` in the lines starting with `publish-hinfo` and `publish-workstation`. This will broadcast on the local network the machine with the hostname `mads-broker.local`.
@@ -183,15 +184,17 @@ sudo mads service clock source clock.plugin -p 500
 
 then start and enable it as explained above.
 
-###Raspberry 
+### Raspberry connection 
+
 `sh 
-sh mads-pi.local (*address to the Raspberry pi on MFJA)’
+shh mads-pi.local (*address to the Raspberry pi on MFJA)’
 
 To create the certificate 
-Sh keygen
+Shh-keygen -t rsa
 
 Copy the certificate on Raspberry
 Scp .ssh/id_nameofraspbery.pub mads@nameoflocalraspberrt.local
+Append 
 
 
 
