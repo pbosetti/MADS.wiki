@@ -112,6 +112,3 @@ This will print the text description of the Systemd service to be created. To ac
 sudo systemctl enable <desired_name>
 sudo systemctl start <desired_name>
 ``` 
-
-
-
