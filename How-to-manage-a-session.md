@@ -46,6 +46,12 @@ Before copying the database you **need to stop the MongoDB server**, then you ca
 
 ```sh
 docker stop mads-mongo
+cd /data
+sudo tar czf mfja_mads_db.tgz db
+docker start mads-mongo
 ```
+
+The `mfja_mads_db.tgz` is there ready to be copied elsewhere.
+
 
 
