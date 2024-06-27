@@ -50,23 +50,45 @@ docker run hello-world
 
 It must work without asking you any password.
 
-Anna Carla's notes:
-> In Terminal, Copy information from docs.docker for Ubuntu install 
-> Sudo …
->
-> Step 1
-> Step 2
->
-> Control shift b
-> Step 3 to verify
->
-> Next Steps
->
-> Create a docker group 
-> Add your user (current one)
-> Add automatic start up
->
-> Log out and log in (keyboard qwerty)
+
+## Network time protocol
+
+### On the broker
+
+The broker shall also provide a Network Time Protocol service (`ntp`) to the local network. Proceed as follows:
+
+```sh
+sudo apt install chrony
+```
+
+Then edit the file `/etc/chrony/chrony.conf` and add the following lines at the end of it:
+
+```
+# Serve NTPD on the local network
+allow 192.168.1.0/16
+```
+
+Then restart the service:
+```sh
+sudo systemctl restart chrony.service
+```
+
+See also here: <https://ubuntu.com/server/docs/how-to-serve-the-network-time-protocol-with-chrony>.
+
+### On other devices
+
+Use the broker IP (192.168.1.100) as NTP Server address on other devices. On Raspberry, edit the file `/etc/systemd/timesyncd.conf` and change the `[Time]` section like this:
+
+```ini
+[Time]
+NTP=192.168.1.100
+```
+
+Then restart the service:
+
+```sh
+sudo systemctl restart systems-timesyncd.service
+```
 
 
 ## Mongo DB
