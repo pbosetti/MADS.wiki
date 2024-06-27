@@ -2,7 +2,7 @@
 
 You are going to need to prepare the broker desktop with the following windows:
 
-* two terminals: uno on the local computer, one with an ssh session to the Raspberry Pi. Place them both on the left half side of the screen
+* two terminals: one on the local computer, one with an ssh session to the Raspberry Pi. Place them both on the left half side of the screen
 * The window of the MADSMetadata app: launch it from your home folder and place it on the top left quarter of the screen. The "enable logging" switch should be off, since the `mads-logger` service by default is not logging
 * The MQTTExplorer: launch it, connect to the local broker and place it to the bottom left quarter of the screen
 
