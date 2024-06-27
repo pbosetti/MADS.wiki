@@ -26,6 +26,14 @@ In the MADSMetadata app, fill in the details. It is suggested that you prepare a
 
 If everithing is OK and data are showing in the `mads feedback`, then you can toggle the "enable logging" switch and start collecting data. Just before running the machining operation **do not forget** to click on the "mark with info" button, then on the "mark in" button, to mark the beginning of the test. When the machining is completed, click on "mark out" and then toggle the "enable logging" switch.
 
+
+## Change settings
+
+If you need to change the settings, note that the `mads-broker.service` reads the settings from the file located at `../etc/mads.ini`, which under normal installation is `/usr/local/etc/mads.ini`. That is the file that you need to edit (with `code /usr/local/etc/mads.ini`)
+
+Also, remember that for the new settings to be loaded the broker itself must be restarted (`sudo systemctl restart mads-broker`) and also all agents need to be restarted (or at least those that had a configuration change). You can request a restart of all agents (on any device connected to the broker) with the MADSMetadata GUI (button "Restart").
+
+
 ## Checklist
 
 * Ensure all agents are working 
