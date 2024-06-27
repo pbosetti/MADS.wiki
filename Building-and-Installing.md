@@ -186,16 +186,52 @@ then start and enable it as explained above.
 
 ### Raspberry connection 
 
-`sh 
-shh mads-pi.local (*address to the Raspberry pi on MFJA)’
+When you configure the raspberry with the hostname `<raspi_name>` and enable the Avahi broadcasting of hostname, the raspi can be reached as `<raspi_name>.local`. To connect to it via ssh and log into the `<username>` account:
 
-To create the certificate 
-Shh-keygen -t rsa
+```sh 
+shh <username>@<raspi_name>.local 
+```
 
-Copy the certificate on Raspberry
-Scp .ssh/id_nameofraspbery.pub mads@nameoflocalraspberrt.local
-Append 
+Only specify the username if it is different from the one on your current host.
 
+You can avoid typing the password at each connection by way of secure certificates. First you have to create the certificate for the broker host:
+
+```sh
+shh-keygen -t rsa
+```
+
+Then copy the certificate on Raspberry:
+
+```sh
+scp .ssh/id_rsa.pub <username>@<raspi_name>.local:.ssh/id_rsa.broker.pub
+```
+
+Then login into the Raspberry:
+
+```sh
+shh <username>@mads-pi.local
+cat .ssh/id_rsa.broker.pub >> authorized_keys
+```
+
+Log out and log in again: the password won't be needed anymore.
+
+
+# GUI compiling
+
+The GUI MadsMetadata app can be also be compiled. It needs QT6 libraries:
+
+```sh
+sudo apt install qt6-base-dev
+```
+
+Then you have to enable the CMake option `MADS_ENABLE_GUI`:
+
+```sh
+cmake -Bbuild -DMADS_ENABLE_GUI=ON
+cmake --build build -j8
+```
+
+The compiled app will be under `build/GUI/MADSMetadata/MadsMetadata`.
 
 
 
