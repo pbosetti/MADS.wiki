@@ -211,7 +211,7 @@ then start and enable it as explained above.
 When you configure the raspberry with the hostname `<raspi_name>` and enable the Avahi broadcasting of hostname, the raspi can be reached as `<raspi_name>.local`. To connect to it via ssh and log into the `<username>` account:
 
 ```sh 
-shh <username>@<raspi_name>.local 
+ssh <username>@<raspi_name>.local 
 ```
 
 Only specify the username if it is different from the one on your current host.
@@ -219,7 +219,7 @@ Only specify the username if it is different from the one on your current host.
 You can avoid typing the password at each connection by way of secure certificates. First you have to create the certificate for the broker host:
 
 ```sh
-shh-keygen -t rsa
+ssh-keygen -t rsa
 ```
 
 Then copy the certificate on Raspberry:
@@ -231,7 +231,7 @@ scp .ssh/id_rsa.pub <username>@<raspi_name>.local:.ssh/id_rsa.broker.pub
 Then login into the Raspberry:
 
 ```sh
-shh <username>@mads-pi.local
+ssh <username>@mads-pi.local
 cat .ssh/id_rsa.broker.pub >> authorized_keys
 ```
 
