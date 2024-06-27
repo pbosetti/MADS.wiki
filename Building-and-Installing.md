@@ -179,7 +179,7 @@ sudo systemctl <enable|disable> mads-broker.service
 ```
 
 
-### `mads_plugins` repository
+### `mads_plugin` repository
 
 As usual: 
 
