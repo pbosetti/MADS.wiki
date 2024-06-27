@@ -39,3 +39,13 @@ If everithing is OK and data are showing in the `mads feedback`, then you can to
 * "Mark out"
 * Disable logging
 * Stop MQTT data streaming on Siemens Edge device (if not automatic)
+
+## Copying the database
+
+Before copying the database you **need to stop the MongoDB server**, then you can zip the whole `db` folder:
+
+```sh
+docker stop mads-mongo
+```
+
+
