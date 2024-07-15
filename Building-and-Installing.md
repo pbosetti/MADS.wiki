@@ -19,7 +19,7 @@ Run the following:
 ```sh
 sudo apt update
 sudo apt upgrade -y
-sudo apt install build-essential cmake make-curses-gui git gh clang libmosquitto-dev libmosquitopp-dev openssl libcurl4-openssl-dev figlet clang-format libgpiod-dev
+sudo apt install build-essential cmake cmake-curses-gui git gh clang libmosquitto-dev libmosquittopp-dev openssl libcurl4-openssl-dev figlet clang-format libgpiod-dev
 ```
 
 Now:
